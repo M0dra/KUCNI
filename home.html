@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>    
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='goris.css') }}">
+</head>
+<body>
+    <h2>Add number</h2>
+    
+
+    <button type="button" onclick="document.getElementById('demo').innerHTML = Date()">
+        Click me to display Date and Time.
+    </button>
+    <p id="demo"></p>
+
+    <form method="POST" action="/add_expense">
+        
+        <input type="date" style="width:300px; height:40px; font-size:18px;" name="date" value="2022-11-01" required>
+        <br>
+        <input placeholder="category" style="width:300px; height:40px; font-size:18px;" type="text" value="asjdgajhd" name="category" required>
+        <input placeholder="item" style="width:300px; height:40px; font-size:18px;"type="text" name="item" required>
+        <input placeholder="price" style="width:300px; height:40px; font-size:18px;"type="number" name="price" required>
+        <br>
+        <button style="width: 150px;height:40px;font-size: 18px;"type="submit">Save</button>
+    </form>
+    <br><br><br><br>
+    <table style="width: 100%;">
+        <tr>
+            <th>
+                <a href="/logout">Logout</a>
+            </th>
+            <th>
+                <a href="{{ url_for('analitics') }}">Data Analytics page</a>
+            </th>
+        </tr>
+    </table>
+    <p>paragraaf</p>
+    <form method="POST" action="/add_income">
+        <h2>income</h2>
+        <br>
+        <input placeholder="source" style="width:300px; height:40px; font-size:18px;" type="text" name="source" required>
+        <input placeholder="amount" style="width:300px; height:40px; font-size:18px;"type="number" name="amount" required>
+        <br>
+        <button style="width: 150px;height:40px;font-size: 18px;"type="submit">Save</button>
+    </form>
+
+
+    <h3>Stored values:</h3>
+    
+</body>
+</html>

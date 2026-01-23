@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Analitika</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='goris.css') }}">
+</head>
+<body>
+
+<h2 class = "velika">dobrodosli u vas ppersonalni analizator finansija</h2>
+<table style="">
+    <tr>
+        <td>
+            <a style="text-align: right;" href="{{ url_for('home') }}">Home page</a>
+        </td>
+    </tr>
+</table>
+
+<form method="POST" action="/analytics">
+    <button type="submit">Show Analytics</button>
+</form>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Data Analitics</title>
+</head>
+<body>
+
+<h2>Expenses</h2>
+
+<table border="2" cellpadding="6">
+    
+    <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Item</th>
+        <th>Price</th>
+    </tr>
+
+    {% for e in expenses %}
+    <tr>
+        <td>{{ e["datum"] }}</td>
+        <td>{{ e["kategorija"] }}</td>
+        <td>{{ e["stvar"] }}</td>
+        <td>{{ e["cena"] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+
+
+</body>
+</html>
